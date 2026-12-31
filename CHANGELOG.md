@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 (2026-12-31)
+
+### Features
+
+- **payment-requests:** add optional `item_code` to `ItemData` when creating a payment link
+- **payment-requests:** add `8` to `TaxPercentage`
+
 ## 1.1.1 (2026-10-30)
 
 ### Bug Fixes

@@ -30,6 +30,7 @@ def sync_main() -> None:
                 price=25000,
                 unit="piece",
                 tax_percentage=10,
+                item_code="SP-001",
             ),
             ItemData(
                 name="Screen Protector",
@@ -37,6 +38,7 @@ def sync_main() -> None:
                 price=15000,
                 unit="piece",
                 tax_percentage=10,
+                item_code="SP-002",
             ),
             ItemData(
                 name="Wireless Charger",
@@ -44,6 +46,7 @@ def sync_main() -> None:
                 price=50000,
                 unit="piece",
                 tax_percentage=10,
+                item_code="SP-003",
             ),
         ]
 
