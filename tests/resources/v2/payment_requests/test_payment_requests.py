@@ -1,5 +1,7 @@
 """Tests for payment requests resource."""
 
+import json
+
 import pytest
 from pytest_httpx import HTTPXMock
 from payos import AsyncPayOS, PayOS
@@ -92,8 +94,15 @@ class TestPaymentRequests:
             buyer_phone="0123456789",
             buyer_address="buyer address",
             items=[
-                ItemData(name="product 1", quantity=1, price=1000, unit="piece", tax_percentage=10),
-                ItemData(name="product 2", quantity=1, price=2000, unit="piece", tax_percentage=10),
+                ItemData(
+                    name="product 1",
+                    quantity=1,
+                    price=1000,
+                    unit="piece",
+                    tax_percentage=10,
+                    item_code="SP-001",
+                ),
+                ItemData(name="product 2", quantity=1, price=2000, unit="piece", tax_percentage=8),
             ],
             invoice=InvoiceRequest(buyer_not_get_invoice=False, tax_percentage=10),
         )
@@ -136,6 +145,10 @@ class TestPaymentRequests:
 
         assert result.payment_link_id == "payment-link-id"
         assert result.amount == 3300
+
+        sent_body = json.loads(httpx_mock.get_requests()[0].content)
+        assert sent_body["items"][0]["itemCode"] == "SP-001"
+        assert sent_body["items"][1]["taxPercentage"] == 8
 
     def test_get_by_payment_link_id(
         self, httpx_mock: HTTPXMock, mock_crypto_sync, monkeypatch: pytest.MonkeyPatch
@@ -484,8 +497,15 @@ class TestAsyncPaymentRequests:
             buyer_phone="0123456789",
             buyer_address="buyer address",
             items=[
-                ItemData(name="product 1", quantity=1, price=1000, unit="piece", tax_percentage=10),
-                ItemData(name="product 2", quantity=1, price=2000, unit="piece", tax_percentage=10),
+                ItemData(
+                    name="product 1",
+                    quantity=1,
+                    price=1000,
+                    unit="piece",
+                    tax_percentage=10,
+                    item_code="SP-001",
+                ),
+                ItemData(name="product 2", quantity=1, price=2000, unit="piece", tax_percentage=8),
             ],
             invoice=InvoiceRequest(buyer_not_get_invoice=False, tax_percentage=10),
         )
@@ -528,6 +548,10 @@ class TestAsyncPaymentRequests:
 
         assert result.payment_link_id == "payment-link-id"
         assert result.amount == 3300
+
+        sent_body = json.loads(httpx_mock.get_requests()[0].content)
+        assert sent_body["items"][0]["itemCode"] == "SP-001"
+        assert sent_body["items"][1]["taxPercentage"] == 8
 
     @pytest.mark.asyncio
     async def test_get_by_payment_link_id(

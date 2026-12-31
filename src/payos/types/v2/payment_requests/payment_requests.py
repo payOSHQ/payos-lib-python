@@ -2,7 +2,7 @@ from typing import Literal, Optional
 
 from ...._core.models import PayOSBaseModel
 
-TaxPercentage = Literal[-2, -1, 0, 5, 10]
+TaxPercentage = Literal[-2, -1, 0, 5, 8, 10]
 
 
 class ItemData(PayOSBaseModel):
@@ -11,6 +11,8 @@ class ItemData(PayOSBaseModel):
     price: int
     unit: Optional[str] = None
     tax_percentage: Optional[TaxPercentage] = None
+    # Product code, at most 50 characters. Used for e-invoice integration.
+    item_code: Optional[str] = None
 
 
 class InvoiceRequest(PayOSBaseModel):
