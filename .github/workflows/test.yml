@@ -17,7 +17,11 @@ jobs:
 
     strategy:
       matrix:
-        python-version: ['3.9', '3.10', '3.11', '3.12']
+        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+
+    env:
+      # Takes precedence over .python-version, which uv would otherwise use in every job
+      UV_PYTHON: ${{ matrix.python-version }}
 
     steps:
       - name: Checkout code
